@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --paper: #F2F0E8;
+    --paper-dark: #E2DFD2;
+    --black: #111111;
+    --cobalt: #2455FF;
+    --signal-orange: #FF5A1F;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--black);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.01em;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-grotesk {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+}
+
+/* Swiss Grid Hairline Borders */
+.swiss-grid-border {
+  border-color: rgba(17, 17, 17, 0.15);
+}
+
+.swiss-border-b {
+  border-bottom: 1px solid rgba(17, 17, 17, 0.15);
+}
+
+.swiss-border-t {
+  border-top: 1px solid rgba(17, 17, 17, 0.15);
+}
+
+.swiss-border-l {
+  border-left: 1px solid rgba(17, 17, 17, 0.15);
+}
+
+.swiss-border-r {
+  border-right: 1px solid rgba(17, 17, 17, 0.15);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F2F0E8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2455FF;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF5A1F;
+}
+
+/* Marquee Animation */
+@keyframes continuous-marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: 200%;
+  animation: continuous-marquee 25s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Pulse indicator */
+@keyframes pulse-fast {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.9); }
+}
+
+.animate-pulse-fast {
+  animation: pulse-fast 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
